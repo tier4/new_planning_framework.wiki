@@ -170,9 +170,9 @@ colcon test-result --all
 To use this planner with the new Autoware planning architecture:
 
 ```bash
-# Clone pilot-auto with new planning framework support
-git clone git@github.com:tier4/pilot-auto.git
-cd pilot-auto
+# Clone autoware with new planning framework support
+git clone git@github.com:autowarefoundation/autoware.git
+cd autoware
 git checkout feat/new_planning_framework
 
 # Import Autoware repos
