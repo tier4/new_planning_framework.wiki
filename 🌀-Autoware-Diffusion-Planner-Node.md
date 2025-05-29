@@ -173,14 +173,24 @@ To use this planner with the new Autoware planning architecture:
 # Clone autoware with new planning framework support
 git clone git@github.com:autowarefoundation/autoware.git
 cd autoware
-git checkout feat/new_planning_framework
-
+git checkout c506cdb109c3f7a068ad071 (compatibility with autoware has been only confirmed with this hash)
+mkdir src
 # Import Autoware repos
 vcs import src < autoware.repos
-
-# Checkout required diffusion planner branch
-cd src/autoware/new_planning_framework
-git checkout feat/diffusion-planner-support
+cd src/launcher/autoware_launch/
+git checkout feat/new_planning_framework-oss-autoware-compatible
+cd ~/autoware
+cd src/universe/external/
+git clone https://github.com/tier4/new_planning_framework.git
+cd new_planning_framework/
+git checkout feat/diffusion-planner-support-universe-0.44.1
+cd ~/autoware/src/universe/external/
+git clone git@github.com:tier4/autoware_trajectory_interpolator.git 
+git clone git@github.com:tier4/autoware_diffusion_planner.git
+cd ~/autoware
+#Then, build Autoware
+rosdep install --from-paths src --ignore-src -r -y
+colcon build  --symlink-install (...)
 ```
 
 ---
@@ -190,28 +200,18 @@ git checkout feat/diffusion-planner-support
 In the launch file located at:
 
 ```
-src/autoware/trajectory_generator/autoware_diffusion_planner/launch/diffusion_planner.launch.xml
+src/universe/external/autoware_diffusion_planner/launch/diffusion_planner.launch.xml
 ```
 
-Update the following parameter to point to your ONNX file:
+Update the following parameter to point to your ONNX file and your args file:
 
 ```xml
-<param name="onnx_model_path" value="/absolute/path/to/your/model.onnx"/>
+<arg name="onnx_model_path" default="/absolute/path/to/your/model.onnx"/>
+<arg name="args_path" default="/absolute/path/to/your/args.json"/>
+
 ```
 
-> ℹ️ The `.onnx` file will be shared later.
-
----
-
-### Build
-
-After setting up the branches and updating ONNX paths:
-
-```bash
-cd ~/autoware
-rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select autoware_diffusion_planner
-```
+> ℹ️ The `.onnx` and args.json files will be shared later.
 
 ---
 
