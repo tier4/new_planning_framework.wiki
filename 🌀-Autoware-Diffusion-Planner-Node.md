@@ -116,18 +116,6 @@ This planner uses a pretrained diffusion model exported to ONNX format. The infe
 
 ---
 
-## 🚀 Launching the Node
-
-Launch the planner as a component node:
-
-```bash
-ros2 launch autoware_diffusion_planner diffusion_planner.launch.xml
-```
-
-Or include it in your Autoware launch setup.
-
----
-
 ## 🧪 Testing
 
 Unit tests are provided and can be run with:
@@ -229,6 +217,17 @@ debug_params:
   publish_debug_map: true
   publish_debug_route: false
 ```
+
+---
+## 🚀 Launching the Node
+
+Launch the planner as a component node:
+
+```bash
+ros2 launch autoware_new_planning_launch new_planning.launch.xml map_path:=$HOME/autoware_map/sample_map/ vehicle_model:=sample_vehicle sensor_model:=sample_sensor_kit
+
+```
+This will launch the new planning framework architecture along with the diffusion planner node.
 
 ---
 
