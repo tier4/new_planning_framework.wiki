@@ -73,4 +73,21 @@ The evaluation is based on five conceptual metrics, with six specific implementa
 * Achievability: Implemented as lateral deviation from the centerline of the route’s lanelets.
 * Consistency: Implemented as steering consistency. Steering angles are calculated at each point using a pure pursuit model, and consistency is evaluated by comparing steering angles between nearby points of the previous trajectory and the candidate trajectory.
 
+### Weight adjustment
+Implemented an offline tool for tuning the Trajectory Ranker’s metric and time-decay weights. It loads driving logs that pair ground-truth trajectories with generated candidates, converts them into tensors of metric traces and poses, and feeds them to a PyTorch model. This model applies learnable temporal-decay weights, folds the result into six per-metric scalars, scales those by learnable metric-importance weights, and sums everything into a single trajectory score. All weights are re-parametrised through sigmoids so they remain bounded and non-negative throughout training. It then minimizes adaptive margin or triplet ranking losses that force the model to score the ground-truth path higher than competing candidates, with the margin automatically expanding on difficult examples - as measured by ADE (average displacement error)/FDE (final displacement error). During each epoch the script prints the evolving metric and temporal weights, evaluates ranking accuracy on a held-out set, and finally saves the tuned parameters to a checkpoint file..
+
+
 ## [Trajectory adaptor](https://github.com/tier4/new_planning_framework/tree/main/autoware_trajectory_adaptor)
+Selects the optimal trajectory and align to the trajectory point format for the current Autoware controller. (ex. Remove overlapping point)
+
+# Tests
+## Unit tests
+Unit tests have been written for each function to verify that they behave as expected. In particular, several basic tests are implemented for the ranker to ensure that weights are properly set after tuning the metric weights. These tests are designed to prevent the selection of clearly inappropriate trajectories - for example, ensuring that a trajectory following the lane center is preferred over one that sways.
+
+## Simulation
+Planning simulator tests were conducted using the [Motion Transformer](https://github.com/tier4/new_planning_framework/wiki/Motion-Transformer%E2%80%90based-planning-node-for-Autoware). Please refer for further information.
+
+# Future work
+* Define the safety responsibilities of the selector framework. Care must be taken to avoid overloading it with rules, which could shift the system toward a rule-based architecture.
+* Finalize the evaluation function used in ranking, including the selection of appropriate metrics. While a machine learning model can be used as the ranker, using a hand-crafted evaluation function is preferable for interpretability. In that case, a method for tuning the weights assigned to each metric must be devised.
+* Modularize safety rules by implementing them as plugins.
