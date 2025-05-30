@@ -173,7 +173,7 @@ git clone https://github.com/tier4/new_planning_framework.git
 cd new_planning_framework/
 git checkout feat/diffusion-planner-support-universe-0.44.1
 cd ~/autoware/src/universe/external/
-git clone git@github.com:tier4/autoware_trajectory_interpolator.git 
+git clone git@github.com:tier4/autoware_trajectory_optimizer.git 
 git clone git@github.com:tier4/autoware_diffusion_planner.git
 cd ~/autoware
 #Then, build Autoware
