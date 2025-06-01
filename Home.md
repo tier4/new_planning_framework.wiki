@@ -33,6 +33,7 @@ In recent years, **AV 2.0** has been gaining attention as an approach to address
 In this sense, AV 2.0 represents a shift away from classical robotics and manually engineered designs, toward systems that can scale through data and learning.
 End-to-End machine learning approaches are considered highly important for realizing AV 2.0. Representative open-source projects include UniAD and VAD. These types of End-to-End autonomous driving systems have already been implemented in some commercial vehicles as Level 2 ADAS (Advanced Driver Assistance Systems).
 
+
 _references:_
 - https://arxiv.org/pdf/2107.08142
 
@@ -51,5 +52,26 @@ In practice, we have faced the shortcomings of the hierarchical architecture, su
 As a result, the current Autoware architecture faces increased functional demands in complex scenarios, leading to higher coupling between scene modules and between behavior planning and motion planning. This makes it challenging to switch or expand each function, resulting in more complex code, increased bugs, and higher maintenance costs.
 
 # Proposal
+
+
+
+
+## Architecture
+
+WIP
+
+### Types of End-to-End Autonomous Driving
+
+WIP
+
+
+# Development Status
+
+WIP
+
+## Schedule
+
+![image](https://github.com/user-attachments/assets/89e0871a-9433-48d7-9d16-a82c4a6e5a30)
+
 
 WIP
