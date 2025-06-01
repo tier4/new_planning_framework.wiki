@@ -1,1 +1,55 @@
-Welcome to the new_planning_framework wiki!
+# Background
+The proposal to introduce a new framework into Autoware is based on the following two reasons:
+
+- Limitations of the current architecture
+- The shift toward AV 2.0 / End-to-End autonomous driving
+
+## Limitations of the current architecture
+
+The current Autoware architecture is based on the Autoware Architecture Proposal introduced 5 years ago.
+
+- https://github.com/tier4/AutowareArchitectureProposal.proj
+- [Autoware Architecture Proposal.pdf](https://github.com/user-attachments/files/16379355/Autoware.Architecture.Proposal.pdf)
+
+However, at that time, a perfect architecture had not yet been found, and it was considered the best available architecture given the technological standards of the time. As a result, several trade-offs were made, and it became apparent that there are inherent limitations in its performance as an autonomous driving system due to its architecture. Present-day Autoware is widely used in many places and is even progressing towards commercialization in domains with limited operational design domains, which is commendable. However, when considering services in urban environments like taxi services, improving modules within the current Autoware architecture may not achieve complete autonomy.
+
+## The shift toward AV 2.0 / End-to-End autonomous driving
+
+Autonomous driving has been an active area of research for several decades and gained significant attention following the DARPA Grand Challenge held between 2005 and 2007. Since the DARPA Challenge, the industry has adopted an approach of dividing the autonomous driving technology stack into components such as high-definition maps, localization, perception, planning, and control. While the field of perception has come to rely heavily on machine learning, much of behavior planning and simulation still depends on rule-based methods. Improvements in planning performance have primarily been achieved by having humans design increasingly detailed rules that govern autonomous vehicle behavior. It has long been believed that, with sufficiently accurate perception, **classical robotics-based** planning approaches could achieve human-level driving performance. This approach is referred to as "AV 1.0" or  "Autonomy 1.0"
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/456fef56-df73-4d69-81f1-09692b9ff5d2" width="50%">
+</div>
+
+While AV 1.0 is sufficient for simple use cases, it is said to be difficult to handle rare events — the so-called “long tail.” For example, classical robotics-based driving behaviors cannot effectively model the complexity and diversity of real-world scenarios, often requiring re-tuning for each geographic region. Additionally, dividing the system into separate components can lead to information loss, making it difficult to respond appropriately to complex situations. In fact, we are currently facing challenges in the Autoware planning architecture, including issues related to information loss caused by component segmentation.
+
+In recent public road testing using Autoware, many overrides have been observed in complex use cases and long-tail scenarios. Trying to address these with the AV 1.0 approach tends to overly complicate the software, which in turn accelerates quality degradation.
+
+In recent years, **AV 2.0** has been gaining attention as an approach to address these challenges. While there are various definitions of AV 2.0, in this proposal we define it as follows:
+
+- AV 1.0: An approach in which humans design the methods for improving autonomous driving systems and enhance performance through engineering.
+- AV 2.0: An approach where system improvements are driven by data, and the system evolves autonomously without direct human intervention in the improvement process.
+
+In this sense, AV 2.0 represents a shift away from classical robotics and manually engineered designs, toward systems that can scale through data and learning.
+End-to-End machine learning approaches are considered highly important for realizing AV 2.0. Representative open-source projects include UniAD and VAD. These types of End-to-End autonomous driving systems have already been implemented in some commercial vehicles as Level 2 ADAS (Advanced Driver Assistance Systems).
+
+_references:_
+- https://arxiv.org/pdf/2107.08142
+
+# Issue
+
+The current Autoware planning architecture employs a parallel architecture that can switch according to the scenario, using a hierarchical architecture primarily for lane driving scenarios. Currently, most of the planning functions operate within this hierarchical architecture to handle lane driving scenarios.
+One of the shortcomings of this hierarchical architecture is the discrepancy in decision-making that arises from separating behavior planning and motion planning. This issue was recognized as a challenge of the architecture since its proposal (following image).
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/9c4edb94-5309-409f-8090-63d7a01f448b" width="50%">
+</div>
+
+https://github.com/tier4/AutowareArchitectureProposal.proj/blob/main/docs/design/software_architecture/Planning/DesignRationale.md
+
+In practice, we have faced the shortcomings of the hierarchical architecture, such as implementing speed planning within behavior planning to improve decision-making accuracy. Additionally, based on the concept of micro-autonomy, we have modularized the Planning function into scene modules to enable the on/off switching and expansion of each function. However, in complex scenarios, the cooperation between scene modules becomes necessary, making it difficult for modules to operate independently.
+As a result, the current Autoware architecture faces increased functional demands in complex scenarios, leading to higher coupling between scene modules and between behavior planning and motion planning. This makes it challenging to switch or expand each function, resulting in more complex code, increased bugs, and higher maintenance costs.
+
+# Proposal
+
+WIP
