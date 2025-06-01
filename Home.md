@@ -53,16 +53,32 @@ As a result, the current Autoware architecture faces increased functional demand
 
 # Proposal
 
+To address this issue, we propose the following two points:
 
+- Introduction of End-to-End autonomous driving
+- Development of a framework that enables collaborative operation of various approaches, including End-to-End methods and traditional robotics-based approaches
+
+
+The importance of End-to-End autonomous driving has been discussed in the previous sections. However, End-to-End approaches are not without their limitations. It has been pointed out that they struggle to make targeted improvements in specific problematic scenarios, and may even fail to handle simple use cases that traditional AV 1.0 approaches were capable of managing.
+
+As such, every approach has its strengths and weaknesses, and no single method is optimal in all situations. The appropriate technology depends on the deployment environment and the priorities—whether it is ensuring minimum safety guarantees or maximizing overall driving performance.
+
+For example:
+- In-factory transport: Since edge cases can be eliminated operationally, rule-based systems that operate reliably as designed are effective.
+- Level 4 autonomous bus/taxi: Require an approach that ensures minimum safety while also aiming to improve overall autonomous driving performance.
+- ADAS (Advanced Driver Assistance Systems): Edge cases are handled by human override, so the focus is on improving general performance at low cost.
+
+As these examples show, the requirements vary significantly depending on the use case, and no single approach can cover them all.
+
+Autonomous driving systems encompass a wide range of methods—including machine learning, rule-based (hierarchical or parallel architectures), sampling-based, and optimization-based approaches—each with its own advantages and limitations. Depending on the context, the priorities may shift between explainability and safety guarantees, or overall performance and generalizability, requiring different techniques.
+
+In light of these circumstances, we aim to build a framework that enables the flexible combination and selection of different approaches, allowing autonomous driving systems to be adapted to specific needs and environments. This framework will also support the cooperative operation of AV 1.0 approaches—reliable for simple use cases—and End-to-End approaches—robust in complex scenarios—towards the realization of AV 2.0.
 
 
 ## Architecture
 
 WIP
 
-### Types of End-to-End Autonomous Driving
-
-WIP
 
 
 # Development Status
@@ -71,7 +87,9 @@ WIP
 
 ## Schedule
 
-![image](https://github.com/user-attachments/assets/89e0871a-9433-48d7-9d16-a82c4a6e5a30)
-
-
 WIP
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/89e0871a-9433-48d7-9d16-a82c4a6e5a30)" width="50%">
+</div>
+
