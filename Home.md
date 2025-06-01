@@ -58,15 +58,11 @@ To address this issue, we propose the following two points:
 - Introduction of End-to-End autonomous driving
 - Development of a framework that enables collaborative operation of various approaches, including End-to-End methods and traditional robotics-based approaches
 
-## The Need for Collaborative Operation of Various Approaches
+## End-to-End autonomous driving
 
+## Collaborative Operation of Various Approaches
 
-
-
-
-
-
-
+### The Need for Collaborative Operation of Various Approaches
 The importance of End-to-End autonomous driving has been discussed in the previous sections. However, End-to-End approaches are not without their limitations. It has been pointed out that they struggle to make targeted improvements in specific problematic scenarios, and may even fail to handle simple use cases that traditional AV 1.0 approaches were capable of managing.
 
 As such, every approach has its strengths and weaknesses, and no single method is optimal in all situations. The appropriate technology depends on the deployment environment and the priorities—whether it is ensuring minimum safety guarantees or maximizing overall driving performance.
@@ -83,10 +79,11 @@ Autonomous driving systems encompass a wide range of methods—including machine
 In light of these circumstances, we aim to build a framework that enables the flexible combination and selection of different approaches, allowing autonomous driving systems to be adapted to specific needs and environments. This framework will also support the cooperative operation of AV 1.0 approaches—reliable for simple use cases—and End-to-End approaches—robust in complex scenarios—towards the realization of AV 2.0.
 
 
-## Architecture
+### Collaborative Operation Architecture
 
 WIP
 
+https://github.com/orgs/autowarefoundation/discussions/5033
 
 
 # Development Status
@@ -101,3 +98,6 @@ WIP
 <img src="https://github.com/user-attachments/assets/89e0871a-9433-48d7-9d16-a82c4a6e5a30)" width="50%">
 </div>
 
+### AV 1.0 / AV 2.0 collaborative operation framework
+
+### 
