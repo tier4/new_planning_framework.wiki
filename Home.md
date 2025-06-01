@@ -60,6 +60,8 @@ To address this issue, we propose the following two points:
 
 ## End-to-End autonomous driving
 
+WIP
+
 ## Collaborative Operation of Various Approaches
 
 ### The Need for Collaborative Operation of Various Approaches
@@ -100,10 +102,14 @@ WIP
 
 ## AV 1.0 / AV 2.0 collaborative operation framework
 
+WIP
+
 https://github.com/tier4/new_planning_framework/wiki/Motion-Transformer%E2%80%90based-planning-node-for-Autoware
 https://github.com/tier4/new_planning_framework/wiki/Selector(WIP)
 
 ## Moduler E2E / 2 models E2E
+
+WIP
 
 https://github.com/tier4/new_planning_framework/wiki/%F0%9F%8C%80-Autoware-Diffusion-Planner-Node
 
