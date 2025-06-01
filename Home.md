@@ -58,6 +58,14 @@ To address this issue, we propose the following two points:
 - Introduction of End-to-End autonomous driving
 - Development of a framework that enables collaborative operation of various approaches, including End-to-End methods and traditional robotics-based approaches
 
+## The Need for Collaborative Operation of Various Approaches
+
+
+
+
+
+
+
 
 The importance of End-to-End autonomous driving has been discussed in the previous sections. However, End-to-End approaches are not without their limitations. It has been pointed out that they struggle to make targeted improvements in specific problematic scenarios, and may even fail to handle simple use cases that traditional AV 1.0 approaches were capable of managing.
 
