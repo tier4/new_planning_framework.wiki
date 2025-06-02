@@ -138,9 +138,11 @@ colcon test-result --all
 - C++17
 
 > ⚠️ **Note on ONNX Runtime:**  
-> You need to manually download and point to the ONNX Runtime precompiled binaries, as it is not included in standard Autoware dependencies.  
+> You need to manually download and point to the ONNX Runtime precompiled binaries, as it is not included in standard Autoware dependencies. Make sure to download a release that is compatible with your PC setup.  
 > In `CMakeLists.txt` (line 7), update the ONNX Runtime path accordingly.  
-> Example: [onnxruntime v1.20.1 release](https://github.com/microsoft/onnxruntime/releases/tag/v1.20.1)
+> Tested onnxruntime releases:
+ [onnxruntime v1.20.1 release (cuDNN 9.x support)](https://github.com/microsoft/onnxruntime/releases/tag/v1.20.1)
+ [onnxruntime v1.18.0 release (cuDNN 8.x support)](https://github.com/microsoft/onnxruntime/releases/tag/v1.18.0)
 
 > 💡 **CUDA Compatibility:**  
 > There may be version mismatches between ONNX Runtime and your CUDA installation. This setup has been tested with:
