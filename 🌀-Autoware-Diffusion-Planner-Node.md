@@ -20,7 +20,7 @@ The primary goal of this planner is to **integrate the Diffusion Planner model i
 
 - **Flexible and robust trajectory generation** using diffusion-based methods.
 - **Seamless integration** with Autoware's new planning framework.
-- **Real-time performance** suitable for deployment in autonomous vehicles.
+- **Real-time performance** suitable for deployment in autonomous vehicles. ~20ms processing time on a NVIDIA GeForce RTX 3090 GPU.
 
 ---
 
@@ -151,6 +151,7 @@ colcon test-result --all
 > Cuda compilation tools, release 12.4, V12.4.131
 > Build cuda_12.4.r12.4/compiler.34097967_0
 > NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8
+> onnxruntime v1.20.1 release
 > ```
 
 ---
