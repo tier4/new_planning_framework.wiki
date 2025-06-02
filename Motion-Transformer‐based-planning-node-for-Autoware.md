@@ -132,8 +132,9 @@ The node uses a **Lanelet2** map, which is converted into a **Polyline** format 
 Although the training process showed promising quantitative results, **simulation performance was suboptimal**. Most of the predicted trajectory modes were **unsafe**, often veering outside the map boundaries. While the MTR model appeared to learn general motion patterns from the training data, its lack of high-level guidance (e.g., route planning, lane-following commands, turn intentions) severely limited its real-world applicability in closed-loop simulation.
 
 This aligns with the original design of MTR as a **trajectory prediction model** — not a planner. Without an explicit route or semantic command input, the ego vehicle lacks the context necessary for reliable decision-making during autonomous navigation.
+[checkpoint_40.webm](https://github.com/user-attachments/assets/01764366-f706-4268-ae65-c3538575e066)
 
-https://github.com/user-attachments/assets/19a273cd-73c4-424f-baa2-74d7d5442ae3/checkpoint_40.webm  
+
 > *Example simulation output showing trajectory drift and mode dispersion*
 
 ### ⚠️ Key Observations
