@@ -60,7 +60,41 @@ To address this issue, we propose the following two points:
 
 ## End-to-End autonomous driving
 
-WIP
+There are various definitions of End-to-End (E2E) autonomous driving, and terms such as "Monolithic E2E," "Modular E2E," and "2-model E2E" are used differently across the industry. This is largely due to the lack of a clearly defined consensus on what exactly constitutes "E2E."
+
+In this context, we define E2E as a system where both Perception and Planning are implemented using machine learning models. Based on this definition, we categorize E2E into the following two types:
+
+- **Modular / 2-model E2E**: In this approach, components such as Perception and Planning are individually implemented using machine learning, and the interfaces between modules are explicitly defined. This is conceptually similar to the traditional Autoware architecture, where each module is simply replaced by a learned model.
+- **Monolithic E2E**: In this approach, the entire functionality—from Perception to Planning—is implemented as a single, unified machine learning model.
+
+### Features and Advantages of Modular / 2-model E2E
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/43c43f5a-3213-4598-8d15-bd06286f8522" width="50%">
+</div>
+
+This approach offers a good balance between performance and interpretability, allowing for more flexible system development and deployment. Key benefits include:
+- Well-suited for Level 4 autonomous driving
+- Easier to perform testing at the component level
+- Shorter iteration cycles for fixing issues and improving specific behaviors
+- Higher explainability and interpretability
+- Easier integration with traditional robotics-based methods
+
+### Features and Challenges of Monolithic E2E
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/6d432b6f-5619-40a3-a2e5-9da550d83fa8" width="50%">
+</div>
+
+Monolithic E2E generally offers higher performance than the modular approach, and has shown notable success in Level 2 ADAS applications. However, it also comes with the following challenges:
+
+- Component-level testing is difficult (requires end-to-end simulation for validation)
+- Low interpretability due to the model’s black-box nature
+- Harder to integrate with traditional robotics-based systems
+
+### Development Policy for E2E Autonomous Driving
+
+In conclusion, both approaches have their pros and cons, and the optimal choice depends on the target use case and deployment environment. Therefore, our goal is to develop and support both Modular / 2-model E2E and Monolithic E2E systems in parallel.
 
 ## Collaborative Operation of Various Approaches
 
