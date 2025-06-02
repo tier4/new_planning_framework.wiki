@@ -1,4 +1,4 @@
-# Background
+# :camping: Background
 The proposal to introduce a new framework into Autoware is based on the following two reasons:
 
 - Limitations of the current architecture
@@ -37,7 +37,7 @@ End-to-End machine learning approaches are considered highly important for reali
 _references:_
 - https://arxiv.org/pdf/2107.08142
 
-# Issue
+# :bomb: Issue
 
 The current Autoware planning architecture employs a parallel architecture that can switch according to the scenario, using a hierarchical architecture primarily for lane driving scenarios. Currently, most of the planning functions operate within this hierarchical architecture to handle lane driving scenarios.
 One of the shortcomings of this hierarchical architecture is the discrepancy in decision-making that arises from separating behavior planning and motion planning. This issue was recognized as a challenge of the architecture since its proposal (following image).
@@ -51,7 +51,7 @@ https://github.com/tier4/AutowareArchitectureProposal.proj/blob/main/docs/design
 In practice, we have faced the shortcomings of the hierarchical architecture, such as implementing speed planning within behavior planning to improve decision-making accuracy. Additionally, based on the concept of micro-autonomy, we have modularized the Planning function into scene modules to enable the on/off switching and expansion of each function. However, in complex scenarios, the cooperation between scene modules becomes necessary, making it difficult for modules to operate independently.
 As a result, the current Autoware architecture faces increased functional demands in complex scenarios, leading to higher coupling between scene modules and between behavior planning and motion planning. This makes it challenging to switch or expand each function, resulting in more complex code, increased bugs, and higher maintenance costs.
 
-# Proposal
+# :star: Proposal
 
 To address this issue, we propose the following two points:
 
@@ -88,7 +88,7 @@ WIP
 https://github.com/orgs/autowarefoundation/discussions/5033
 
 
-# Development Status
+# :calendar: Development Status
 
 WIP
 
