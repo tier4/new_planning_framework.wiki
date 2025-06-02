@@ -19,11 +19,14 @@ Evaluates each trajectory candidate before final ranking, discarding those that 
 Traffic Rule Validator serves as a safety gate, filtering out trajectories that violate immediate traffic rules. In addition to perception results, it is acceptable to use map information that defines traffic rules. The map format—whether HD map, SD map, or otherwise—does not matter.
 
 ## [Trajectory ranker](https://github.com/tier4/new_planning_framework/tree/main/autoware_trajectory_ranker)
-Assigns a scalar score to each candidate path, converting them into a ranked list to guide motion control. It standardizes trajectories through resampling, evaluates using a evaluation function with multiple metrics, and aggregates the results with weighted scoring. Metrics that are assumed to be used are written below with some example values.
+Assigns a scalar score to each candidate path, converting them into a ranked list to guide motion control. It standardizes trajectories through resampling, evaluates using a evaluation function with multiple metrics, and aggregates the results with weighted scoring. Metrics that are assumed to be used are written below with some example values. Some sample figures are provided for each metric, and in all the figures it is preferable that the blue trajectory is selected over the red one.
 
 ### Safety
-Meaning: How low the collision risk is
+Meaning: How low the collision risk is. 
 * Time-to-Collision (TTC) at each point
+
+Red trajectory collides with parked vehicle, whereas blue trajectory avoids.
+![image](https://github.com/user-attachments/assets/078199cd-3928-44f9-8218-19c0a688395b)
 
 ### Comfortability
 Meaning: Ride comfort
@@ -31,20 +34,32 @@ Meaning: Ride comfort
 * Longitudinal jerk at each point
 * Longitudinal acceleration at each point
 
+Though the endpoint of the trajectory is equivalent, the red trajectory continuously changes the acceleration, whereas the blue trajectory has a constant acceleration.
+![image](https://github.com/user-attachments/assets/a7597064-7e5f-4601-a008-be7cc35f3a82)
+
 ### Efficiency
 Meaning: Propulsive effectiveness
 * Total travel distance over time steps
+
+Red trajectory is shorter than blue trajectory.
+![image](https://github.com/user-attachments/assets/1b231f19-92bd-4ebd-a692-a9e827b644dc)
 
 ### Achievability
 Meaning: How well the trajectory follows the navigation route
 * Lateral deviation to route information (lane level)
 * Navigation compliance (turn instructions)
 
+Red trajectory ignores lane level navigation, whereas blue trajectory changes lane to obey the lane level navigation.
+![image](https://github.com/user-attachments/assets/92fb4ac6-c45d-48b7-897b-98ecbf0d0b79)
+
 ### Consistency
 Meaning: A metric to avoid frequent and erratic decision switching
 * Lateral deviation to previous selected trajectory
 * Steering consistency
 
+Red trajectory has a larger lateral deviation with the previously selected (black) trajectory in average than the blue trajectory.
+![image](https://github.com/user-attachments/assets/c844f2d6-352b-4771-a541-2106c4dd241e)
+ 
 ## [Trajectory adaptor](https://github.com/tier4/new_planning_framework/tree/main/autoware_trajectory_adaptor)
 Extracts the highest-scoring trajectory from the ranked candidates and converts it into a final trajectory message. If no valid candidate exists, an empty path is published. The selected trajectory is refined to ensure compatibility with downstream control modules.
 
