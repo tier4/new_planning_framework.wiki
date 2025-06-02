@@ -117,9 +117,51 @@ In light of these circumstances, we aim to build a framework that enables the fl
 
 ### Collaborative Operation Architecture
 
-WIP
+Autonomous driving systems employ a variety of approaches, including machine learning, rule-based (hierarchical or parallel architectures), sampling-based, and optimization-based methods. Each has its own advantages and limitations.
+Furthermore, the requirements for an autonomous driving system vary depending on the operational environment.
+For example, in factory transport scenarios, guaranteed minimum safety (i.e., explainability) is prioritized.
+In contrast, for urban driving, overall driving performance becomes more important.
+Given these differences, it is difficult for a single architecture to satisfy all scenarios effectively.
 
-https://github.com/orgs/autowarefoundation/discussions/5033
+To flexibly accommodate these diverse approaches, we propose a Generator-Selector Framework.
+This framework consists of two core components:
+
+- **Generator**: Generates candidate trajectories that the vehicle can follow.
+- **Selector**: Selects the safest and most optimal trajectory from among the candidates.
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/b34c8461-04d9-4ef2-988e-246b06c1f700" width="50%">
+</div>
+
+This architecture enables unified handling of different approaches while allowing safety and performance considerations to guide the final decision.
+
+#### Generator
+
+The Generator can be any module capable of generating trajectories, regardless of its internal method. For example:
+- Rule-based: Existing Autoware planners can be reused as-is.
+- Optimization-based: Methods such as Model Predictive Control (MPC).
+- Machine learning-based: End-to-End models or diffusion-based planners.
+
+Multiple Generators can be executed in parallel or selectively activated depending on the context.
+
+#### Selector
+
+The Selector is responsible for two main functions:
+
+- Safety Gate (Safety Assurance)
+  - Validates the output of black-box Generators (e.g., neural networks) to ensure a minimum level of safety.
+  - Examples:
+    - A dummy implementation that simply passes through
+    - A check using an HD map to ensure traffic signals are obeyed
+- Ranking (Trajectory Evaluation and Selection)
+   - Evaluates and ranks the outputs from multiple Generators, then selects the best one.
+   - Examples:
+     - Use a robotics-based approach when an HD map is available; fall back to E2E models otherwise
+     - Score trajectories based on driving policies such as safety, comfort, or rule compliance
+
+These Selector functions are implemented as plugins, allowing developers to switch or extend them easily depending on project needs or development stages.
+
+_Reference_: https://github.com/orgs/autowarefoundation/discussions/5033
 
 
 # Development Status
