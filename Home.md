@@ -180,7 +180,7 @@ While the development of a world model-based simulator may become necessary as w
 WIP
 
 https://github.com/tier4/new_planning_framework/wiki/Motion-Transformer%E2%80%90based-planning-node-for-Autoware
-https://github.com/tier4/new_planning_framework/wiki/Selector(WIP)
+https://github.com/tier4/new_planning_framework/wiki/Selector
 
 ## Moduler E2E / 2 models E2E
 
