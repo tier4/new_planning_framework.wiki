@@ -184,9 +184,12 @@ https://github.com/tier4/new_planning_framework/wiki/Selector(WIP)
 
 ## Moduler E2E / 2 models E2E
 
-WIP
+For the modular / 2 models E2E approach, we are testing a method called the Diffusion Planner.
+The ROS node implementation has been completed, and integration with the Autoware interface has also been finalized.
+In addition, data was collected in Japan and used to retrain the model.
 
-https://github.com/tier4/new_planning_framework/wiki/%F0%9F%8C%80-Autoware-Diffusion-Planner-Node
+We have also confirmed that the Autoware tutorial runs successfully.
+For more details, please refer to the [this page](https://github.com/tier4/new_planning_framework/wiki/%F0%9F%8C%80-Autoware-Diffusion-Planner-Node).
 
 ## Monolithic E2E
 
