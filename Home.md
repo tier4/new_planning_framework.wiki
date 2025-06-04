@@ -166,11 +166,10 @@ _Reference_: https://github.com/orgs/autowarefoundation/discussions/5033
 
 # Development Status
 
-WIP
+As outlined in the proposal, the main development items are the Collaborative Framework, Modular E2E, and Monolithic E2E.
+While the development of a world model-based simulator may become necessary as we move forward, we will evaluate that need as the development progresses.
 
-## Schedule
-
-WIP
+## Schedule(WIP)
 
 <div align="center">
 <img src="https://github.com/user-attachments/assets/89e0871a-9433-48d7-9d16-a82c4a6e5a30" width="50%">
