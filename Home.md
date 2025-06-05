@@ -182,7 +182,7 @@ WIP
 https://github.com/tier4/new_planning_framework/wiki/Motion-Transformer%E2%80%90based-planning-node-for-Autoware
 https://github.com/tier4/new_planning_framework/wiki/Selector
 
-## Moduler E2E / 2 models E2E
+## Modular E2E / 2 models E2E
 
 For the modular / 2 models E2E approach, we are testing a method called the Diffusion Planner.
 The ROS node implementation has been completed, and integration with the Autoware interface has also been finalized.
