@@ -130,8 +130,9 @@ This framework consists of two core components:
 - **Selector**: Selects the safest and most optimal trajectory from among the candidates.
 
 <div align="center">
-<img src="https://github.com/user-attachments/assets/b34c8461-04d9-4ef2-988e-246b06c1f700" width="50%">
+<img src="https://github.com/user-attachments/assets/a5b49d84-4952-457e-944d-20497ace21f8" width="50%">
 </div>
+
 
 This architecture enables unified handling of different approaches while allowing safety and performance considerations to guide the final decision.
 
