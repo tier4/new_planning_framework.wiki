@@ -52,7 +52,7 @@ https://github.com/user-attachments/assets/4a6c8200-6986-4c9d-938c-8ecc2f76cfe2
 
 
 
-- **ONNX Runtime** inference for fast neural network execution
+- **TensorRT** inference for fast neural network execution
 - **ROS 2 publishers** for planned trajectories, predicted objects, and debug markers
 
 ---
@@ -131,18 +131,10 @@ colcon test-result --all
 
 ### Dependencies
 
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime) (see `CMakeLists.txt` for required path and version)
 - Autoware Universe packages
 - Eigen3
 - Lanelet2
 - C++17
-
-> ⚠️ **Note on ONNX Runtime:**  
-> You need to manually download and point to the ONNX Runtime precompiled binaries, as it is not included in standard Autoware dependencies. Make sure to download a release that is compatible with your PC setup.  
-> In `CMakeLists.txt` (line 7), update the ONNX Runtime path accordingly.  
-> Tested onnxruntime releases:
- [onnxruntime v1.20.1 release (cuDNN 9.x support)](https://github.com/microsoft/onnxruntime/releases/tag/v1.20.1)
- [onnxruntime v1.18.0 release (cuDNN 8.x support)](https://github.com/microsoft/onnxruntime/releases/tag/v1.18.0)
 
 > 💡 **CUDA Compatibility:**  
 > There may be version mismatches between ONNX Runtime and your CUDA installation. This setup has been tested with:
@@ -151,7 +143,6 @@ colcon test-result --all
 > Cuda compilation tools, release 12.4, V12.4.131
 > Build cuda_12.4.r12.4/compiler.34097967_0
 > NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8
-> onnxruntime v1.20.1 release
 > ```
 
 ---
