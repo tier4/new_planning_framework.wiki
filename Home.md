@@ -190,10 +190,15 @@ The ROS node implementation has been completed, and integration with the Autowar
 In addition, data was collected in Japan and used to retrain the model.
 
 
-
 We have also confirmed that the Autoware tutorial runs successfully.
 For more details, please refer to the [this page](https://github.com/tier4/new_planning_framework/wiki/%F0%9F%8C%80-Autoware-Diffusion-Planner-Node).
 
+We plan to further improve the performance and create a Pull Request to Autoware Universe by 9E.
+
 ## Monolithic E2E
 
-WIP
+We are currently experimenting with two approaches: VAD and Diffusion Drive.
+After retraining both methods, we have successfully confirmed that their performance can be reproduced.
+At the moment, we are in the process of converting VAD and Diffusion Drive into ROS nodes and integrating them with Autoware.
+Next, we plan to train the models using the CARLA dataset and develop a tutorial that runs within CARLA.
+Once that is complete, we will create a Pull Request to Autoware Universe.
