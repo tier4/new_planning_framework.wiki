@@ -198,6 +198,7 @@ We plan to further improve the performance and create a Pull Request to Autoware
 - [ ] [Merge message types into Autoware](https://github.com/autowarefoundation/autoware_internal_msgs/pull/73) 
 - [ ] Merge the Selector  
 - [ ] Merge the Generator (Diffusion Planner)  
+  - [ ] [Download model files ](https://github.com/autowarefoundation/autoware/pull/6283/)
 - [ ] Add Autoware launch support for the Generator (Diffusion Planner) + Selector
 
 ## Monolithic E2E
