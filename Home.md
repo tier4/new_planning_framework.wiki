@@ -195,11 +195,7 @@ For more details, please refer to the [this page](https://github.com/tier4/new_p
 
 We plan to further improve the performance and create a Pull Request to Autoware Universe by 9E.
 
-- [ ] [Merge message types into Autoware](https://github.com/autowarefoundation/autoware_internal_msgs/pull/73) 
-- [ ] Merge the Selector  
-- [ ] Merge the Generator (Diffusion Planner)  
-  - [ ] [Download model files ](https://github.com/autowarefoundation/autoware/pull/6283/)
-- [ ] Add Autoware launch support for the Generator (Diffusion Planner) + Selector
+https://github.com/orgs/autowarefoundation/discussions/5033#discussioncomment-13679752
 
 ## Monolithic E2E
 
