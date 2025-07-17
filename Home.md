@@ -178,10 +178,13 @@ While the development of a world model-based simulator may become necessary as w
 
 ## AV 1.0 / AV 2.0 collaborative operation framework
 
-WIP
-
 https://github.com/tier4/new_planning_framework/wiki/Motion-Transformer%E2%80%90based-planning-node-for-Autoware
 https://github.com/tier4/new_planning_framework/wiki/Selector
+
+We plan to further improve the performance and create a Pull Request to Autoware Universe by 9E.
+
+https://github.com/autowarefoundation/autoware/issues/6292
+
 
 ## Modular E2E / 2 models E2E
 
