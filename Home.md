@@ -195,7 +195,7 @@ For more details, please refer to the [this page](https://github.com/tier4/new_p
 
 We plan to further improve the performance and create a Pull Request to Autoware Universe by 9E.
 
-https://github.com/orgs/autowarefoundation/discussions/5033#discussioncomment-13679752
+https://github.com/autowarefoundation/autoware/issues/6292
 
 ## Monolithic E2E
 
