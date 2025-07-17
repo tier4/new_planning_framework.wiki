@@ -1,3 +1,9 @@
+# Warning
+
+[It has already been integrated into Autoware. Please refer to the latest Autoware Universe.](https://github.com/autowarefoundation/autoware_universe/pull/10957)
+The following is deprecated documentation.
+
+--- 
 # 🌀 Autoware Diffusion Planner Node
 
 The [**Autoware Diffusion Planner Node**](https://github.com/danielsanchezaran/autoware_diffusion_planner) is a trajectory generation module for autonomous vehicles, designed to work within the [Autoware](https://www.autoware.org/) ecosystem. It leverages the [Diffusion Planner](https://github.com/ZhengYinan-AIR/Diffusion-Planner) model, as described in the paper ["Diffusion-Based Planning for Autonomous Driving with Flexible Guidance"](https://arxiv.org/abs/2501.15564) by Zheng et al.
